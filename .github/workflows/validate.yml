@@ -1,0 +1,19 @@
+name: validate
+
+on:
+  push:
+    paths: ["data/**", "src/**", "schema/**", ".github/workflows/**"]
+  pull_request:
+
+jobs:
+  waypoints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Convert sample entries
+        run: node src/tomtom.mjs data/sample-farms.json
+      - name: Check the schema parses
+        run: node -e "JSON.parse(require('fs').readFileSync('schema/farm.schema.json','utf8')); console.log('schema ok')"
