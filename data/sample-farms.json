@@ -1,0 +1,53 @@
+[
+  {
+    "id": "iron-ore-rogmar",
+    "material": "Iron Ore",
+    "profession": "mining",
+    "skill": 125,
+    "campLevel": null,
+    "zone": "Riverglades",
+    "area": "Rog'mar",
+    "kind": "gathering",
+    "precision": "area",
+    "coords": {
+      "x": 61.2,
+      "y": 45.1
+    },
+    "source": "https://wowgrind.com/how-to-make-gold/",
+    "note": "Recorded iron gathers around the camp."
+  },
+  {
+    "id": "mithril-ore-sartheris",
+    "material": "Mithril Ore",
+    "profession": "mining",
+    "skill": 175,
+    "campLevel": null,
+    "zone": "Desolace",
+    "area": "Sar'theris Strand",
+    "kind": "gathering",
+    "precision": "area",
+    "coords": {
+      "x": 30.5,
+      "y": 74.2
+    },
+    "source": "https://wowgrind.com/mithril-ore/",
+    "note": "One of several Desolace spots; Magram Village and Sargeron are the ride-out."
+  },
+  {
+    "id": "silk-cloth-harvest-sentries",
+    "material": "Silk Cloth",
+    "profession": "tailoring",
+    "skill": null,
+    "campLevel": 37,
+    "zone": "Riverglades",
+    "area": "Harvest Sentries",
+    "kind": "camp",
+    "precision": "area",
+    "coords": {
+      "x": 52.5,
+      "y": 77.5
+    },
+    "source": "https://wowgrind.com/best-class-for-gold/",
+    "note": "Cloth comes off the camp, so the gate is a fight rather than a skill."
+  }
+]

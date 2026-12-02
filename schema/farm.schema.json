@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/retampweb/wow-forever-waypoints/schema/farm.schema.json",
+  "title": "Farm entry",
+  "description": "One gathering or loot location in World of Warcraft: Forever.",
+  "type": "object",
+  "required": [
+    "id",
+    "material",
+    "zone",
+    "area",
+    "kind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable slug, unique inside a file."
+    },
+    "material": {
+      "type": "string",
+      "description": "What you walk away with: item name, or the camp's drop."
+    },
+    "profession": {
+      "type": "string",
+      "enum": [
+        "mining",
+        "skinning",
+        "fishing",
+        "tailoring",
+        "herbalism",
+        "none"
+      ]
+    },
+    "skill": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 450,
+      "description": "Profession skill that lets you gather. null when the gate is not a profession number."
+    },
+    "campLevel": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 60,
+      "description": "Combat benchmark for cloth and skinning camps. Not a skill requirement."
+    },
+    "zone": {
+      "type": "string"
+    },
+    "area": {
+      "type": "string",
+      "description": "Named spot inside the zone, as the guide calls it."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "gathering",
+        "camp",
+        "vendor",
+        "fishing"
+      ]
+    },
+    "precision": {
+      "type": "string",
+      "enum": [
+        "point",
+        "area"
+      ],
+      "default": "area",
+      "description": "area means the coordinates mark the centre of a search circle, not a single spawn."
+    },
+    "coords": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "description": "Guide page the entry came from."
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 280
+    }
+  }
+}
